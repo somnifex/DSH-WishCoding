@@ -1,0 +1,22 @@
+# 构建产物
+dist/
+*.tgz
+node_modules/
+
+# 临时文件
+*.tmp
+*.log
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 本地环境与凭据
+.env
+.env.*
+.npmrc
+
+_private/

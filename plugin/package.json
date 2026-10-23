@@ -1,0 +1,50 @@
+{
+  "name": "dsh-wishcoding",
+  "version": "0.2.0",
+  "description": "WishCoding: a staged development method for coding agents. Align the requirement, write a devkit, hand the task over, prove completion with evidence, review in a fresh context, hand off state.",
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "deepseek-harness",
+    "coding-agent",
+    "methodology",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/somnifex/DSH-WishCoding"
+  },
+  "author": "somnifex",
+  "bugs": {
+    "url": "https://github.com/somnifex/DSH-WishCoding/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./dsh": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "skills",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
