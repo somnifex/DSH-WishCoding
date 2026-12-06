@@ -1,7 +1,7 @@
 {
   "name": "dsh-wishcoding",
-  "version": "0.2.0",
-  "description": "WishCoding: a staged development method for coding agents. Align the requirement, write a devkit, hand the task over, prove completion with evidence, review in a fresh context, hand off state.",
+  "version": "1.0.0",
+  "description": "WishCoding helps coding agents plan, implement, verify, review, and resume work with a level of effort matched to each change.",
   "keywords": [
     "dsh",
     "dsh-bundle",

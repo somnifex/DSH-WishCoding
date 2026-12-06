@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "WishCoding 开发方法论",
-    "description": "分阶段的开发方法：先把需求对齐，再写成开发包，交给 Agent 执行，用证据定义完成，换上下文重审，最后把状态落盘交接。"
+    "description": "按委托和风险选择轻、中、重档，按需澄清、设计、实现、验证、评审和交接。"
   },
   "skills": {
-    "wishcoding": "入口。先判断走哪一档流程，再路由到对应的阶段技能。",
-    "wishcoding-align": "把一句话收敛成一份能直接交给 Agent 的需求文档。",
-    "wishcoding-arch": "先定全局架构：七个问题、七个视角，加一份可以覆盖的默认建议。",
-    "wishcoding-devkit": "把定下来的架构写成带编号、能派活的契约文档，并把工程原则与注释要求落成项目根的 AGENTS.md。",
-    "wishcoding-build": "把能独立验收的切片交给 Agent，只在五个检查点上介入。",
-    "wishcoding-prove": "定义完成，留下每批证据，核验文档里的断言，准备发布的审批与回退路径。",
-    "wishcoding-review": "换一个上下文评审，双轴核对，按级别关闭问题。",
-    "wishcoding-handoff": "把状态落盘让下个会话能接上，清掉仓库里累积的 agent 痕迹，退役当前模型已不需要的步骤。"
+    "wishcoding": "确认委托并选择档位，沿用已有材料，按需调用阶段技能。",
+    "wishcoding-align": "澄清目标、范围和验收，定位待确认决定及其影响。",
+    "wishcoding-arch": "按影响确定模块、接口、数据契约和迁移回退方案。",
+    "wishcoding-devkit": "整理可独立验收的切片，并按委托维护项目规则。",
+    "wishcoding-build": "从已有规格、问题单或短计划继续，执行并核对适用检查。",
+    "wishcoding-prove": "逐项绑定验收、版本和验证证据，准备发布与回退。",
+    "wishcoding-review": "对照需求和仓库规则审阅，记录发现、影响和关闭条件。",
+    "wishcoding-handoff": "依据当前工作区和证据接续任务，按委托审计清理。"
   }
 }

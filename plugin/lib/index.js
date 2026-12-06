@@ -1,13 +1,5 @@
 /**
- * WishCoding skill provider.
- *
- * Publishes every directory under `skills/` that contains a `SKILL.md` as a
- * session skill, at the bundled rank so a user's own skill of the same name
- * still wins. Zero runtime dependencies: Node builtins only, no build step.
- *
- * The SKILL.md frontmatter is the single source of catalog truth — adding a
- * skill is a directory, never a manifest edit. Only the handful of keys this
- * provider understands are read; anything else is ignored.
+ * Registers skills from valid `SKILL.md` metadata for discovery by DeepSeek Harness.
  *
  * @module dsh-wishcoding
  */
@@ -15,6 +7,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseScalars, splitFrontmatter } from './frontmatter.js';
 
 /** Provider name registered on `ctx.skills`; also the Cordis plugin row id. */
 const PROVIDER_NAME = 'wishcoding';
@@ -32,45 +25,6 @@ const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const SKILLS_DIR = fileURLToPath(new URL('../skills/', import.meta.url));
 const SKILL_FILE = 'SKILL.md';
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/;
-
-/**
- * Split YAML frontmatter from the body.
- * @param {string} text
- * @returns {{ frontmatter: string, body: string }}
- */
-function splitFrontmatter(text) {
-  const match = FRONTMATTER.exec(text);
-  if (match === null) return { frontmatter: '', body: text };
-  return { frontmatter: match[1], body: text.slice(match[0].length) };
-}
-
-/**
- * Read top-level `key: scalar` pairs. Values are single-line by contract, which
- * keeps this parser honest without pulling in a YAML dependency.
- * @param {string} frontmatter
- * @returns {Map<string, string>}
- */
-function parseScalars(frontmatter) {
-  const scalars = new Map();
-  for (const rawLine of frontmatter.split(/\r?\n/)) {
-    const line = rawLine.trim();
-    if (line.length === 0 || line.startsWith('#')) continue;
-    const colon = line.indexOf(':');
-    if (colon <= 0) continue;
-    const key = line.slice(0, colon).trim();
-    let value = line.slice(colon + 1).trim();
-    if (value.length >= 2) {
-      const first = value[0];
-      const last = value[value.length - 1];
-      if ((first === '"' && last === '"') || (first === "'" && last === "'")) {
-        value = value.slice(1, -1);
-      }
-    }
-    if (key.length > 0) scalars.set(key, value);
-  }
-  return scalars;
-}
 
 const TRUE_WORDS = new Set(['true', 'yes', 'on', '1']);
 const FALSE_WORDS = new Set(['false', 'no', 'off', '0']);
@@ -100,6 +54,7 @@ function parseBoolean(raw, fallback) {
 function readSkill(directoryName, skillDir) {
   const file = path.join(skillDir, SKILL_FILE);
   const { frontmatter } = splitFrontmatter(readFileSync(file, 'utf8'));
+  if (frontmatter === null) throw new Error('frontmatter is required');
   const scalars = parseScalars(frontmatter);
 
   const name = (scalars.get('name') ?? directoryName).trim();

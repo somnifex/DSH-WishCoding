@@ -1,18 +1,4 @@
-# WishCoding bundle layer.
-#
-# One row: a skill provider that publishes the WishCoding skills from this
-# package's own `skills/` directory. Everything else — the bodies, the catalog
-# metadata — stays in the SKILL.md frontmatter, so adding a skill is a file
-# operation, not a manifest edit.
-#
-# The row name uses the `./dsh` subpath export so the Host plane resolves this
-# package explicitly rather than relying on its default entry.
-#
-# Disable without uninstalling by overriding the row in the profile's own
-# cordis.patch.yml:
-#
-#   - id: wishcoding
-#     disabled: true
+# The `./dsh` export gives the host an explicit plugin entry point.
 - insert:
     - id: wishcoding
       name: 'dsh-wishcoding/dsh'

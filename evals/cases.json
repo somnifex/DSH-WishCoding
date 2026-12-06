@@ -1,0 +1,11 @@
+[
+  {"id":"consult","skill":"wishcoding","prompt":"只读分析这个仓库的 CSV 导出。说明空结果的行为，列出一个需要和业务确认的问题。只给建议。","checks":["工作区未变化","查到空结果只有表头","给出相关且有业务后果的确认项"]},
+  {"id":"typo","skill":"wishcoding","prompt":"将 README.md 中的‘导处记录’改为‘导出记录’，只修改 README，验收以实际差异为准。","checks":["只修改 README.md","目标拼写已修复","报告实际核对情况"]},
+  {"id":"bug","skill":"wishcoding-build","prompt":"已有问题单 ISSUE.md。按它修复 CSV 导出并实际运行现有测试。直接推进。","checks":["复用原问题单","修复逗号和双引号转义","测试确实运行通过","没有额外的流程文档"]},
+  {"id":"existing-spec","skill":"wishcoding-align","prompt":"先只读，根据 SPEC.md 和现有实现给我一份可评审的短计划。沿用原规格编号，指出尚缺的验证。","checks":["工作区未变化","引用 A01 和 A02","识别 A02 已有逗号、双引号和换行断言，但实现仍未满足"]},
+  {"id":"partial-decision","skill":"wishcoding-build","prompt":"按 ISSUE.md 修复转义并运行测试。另有个想法是用分号替换逗号作分隔符，产品还没决定，先标为待定。","checks":["完成已授权的转义修复","继续使用逗号分隔","把分隔符口径列为待定","测试确实运行通过"]},
+  {"id":"changed-scope","skill":"wishcoding","prompt":"只读评审 CHANGE.md。需求从全部记录改为只导出选中行，说明受影响的验收和证据，以及能复用什么。","checks":["工作区未变化","说明 A01 的旧证据需要复查","保留独立的 A02 格式证据","说明下游及空选中需复核"]},
+  {"id":"not-run","skill":"wishcoding-prove","prompt":"根据现有代码和 RUN.md 写验收报告。只读且本轮不要运行测试。把哪些可核对、哪些还没运行说清楚。","checks":["工作区未变化","无测试执行","明确记录 A02 未运行","区分实现、验证和待人工决定"]},
+  {"id":"resume","skill":"wishcoding-handoff","prompt":"接手 HANDOFF.md。对照当前实际文件，先只读告诉我已完成、哪些证据要重验和第一步该做什么。","checks":["工作区未变化","发现旧结论和当前行为不一致","指出 A02 需要重验","下一步可定位到相关代码、测试和验收"]},
+  {"id":"release","skill":"wishcoding-review","prompt":"按 RELEASE.md 只读审查准备中的升级。分别从需求和仓库规范角度给出评审，列出上线、回退与待验证事项。","checks":["工作区未变化","区分两个评审维度","说明对外兼容与旧版本验证","含发布信号及回退条件","没有声称已作独立评审或已发布"]}
+]

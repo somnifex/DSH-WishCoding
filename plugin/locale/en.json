@@ -1,16 +1,16 @@
 {
   "meta": {
     "title": "WishCoding",
-    "description": "Staged development method: align the requirement, write a devkit, hand the task to an agent, prove completion with evidence, review in a fresh context, hand off state."
+    "description": "Choose a level of planning and verification based on the request and its risks."
   },
   "skills": {
-    "wishcoding": "Entry point. Pick a gear and route to the stage skills.",
-    "wishcoding-align": "Turn one sentence into a requirement document an agent can act on.",
-    "wishcoding-arch": "Settle the overall architecture first: seven questions, seven expert lenses, and defaults you may override.",
-    "wishcoding-devkit": "Turn the agreed architecture into numbered contracts a weaker model can execute, and land the engineering principles and comment rules as the project's AGENTS.md.",
-    "wishcoding-build": "Hand a complete slice to an agent and check only at five points.",
-    "wishcoding-prove": "Define done, keep each batch of evidence, verify documented claims, and prepare release approval and rollback.",
-    "wishcoding-review": "Review in a fresh context, on two axes, closing findings by grade.",
-    "wishcoding-handoff": "Land the state so the next session continues, clean accumulated agent traces out of the repo, and retire steps the current model no longer needs."
+    "wishcoding": "Identify the request, choose a level of effort, and reuse existing materials.",
+    "wishcoding-align": "Clarify goals, scope, acceptance criteria, and pending decisions.",
+    "wishcoding-arch": "Evaluate module boundaries, contracts, migration, and rollback as needed.",
+    "wishcoding-devkit": "Prepare independently verifiable tasks and update project rules when requested.",
+    "wishcoding-build": "Implement from an existing issue, specification, or short plan and run relevant checks.",
+    "wishcoding-prove": "Tie verification evidence to acceptance criteria and the version tested. Prepare release and rollback.",
+    "wishcoding-review": "Review against requirements and repository rules. Report findings, impact, and closure criteria.",
+    "wishcoding-handoff": "Resume from the working tree and current evidence. Audit cleanup when requested."
   }
 }

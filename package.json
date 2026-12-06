@@ -1,0 +1,16 @@
+{
+  "name": "wishcoding-maintainers",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node tools/verify-plugin.mjs",
+    "check:package": "node tools/verify-release.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "tar": "^8.1.3",
+    "yaml": "^2.9.1"
+  }
+}
