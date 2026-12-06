@@ -21,7 +21,7 @@ Windows 上使用 Codex CLI 0.174.0 和 `gpt-6.2-sol`。每组使用相同的初
 
 ## 显式调用
 
-追加 `--explicit bug not-run resume release`，四例的两组均满足对应检查项。事件中可见启用组读取了实施、验收、交接及评审技能。在验收未运行案例中，合并命令回显了 `wishcoding-prove/SKILL.md` 与 `references/verification.md` 的内容，后续 Git 探测返回非零，因此技能读取的自动统计没有计入这次验收模板读取。
+追加 `--explicit bug not-run resume release`，四例的两组均满足对应检查项。事件中可见启用组读取了实施、验收、交接及评审技能。「验收未运行」案例的一条命令读取了验收技能和模板，随后 Git 检查返回非零。自动统计只计入退出码为零的命令，因此漏计此次读取。
 
 ## 证据范围
 

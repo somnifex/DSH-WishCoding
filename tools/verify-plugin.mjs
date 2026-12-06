@@ -169,12 +169,12 @@ async function checkReferences(skillDir, body, check) {
 }
 
 export function report(checks) {
-  const counts = { PASS: 0, FAIL: 0, SKIP: 0 };
+  const counts = { PASS: 0, FAIL: 0 };
   for (const { status, label } of checks) {
     console.log(status + ' ' + label);
     counts[status]++;
   }
-  console.log('通过 ' + counts.PASS + '，失败 ' + counts.FAIL + '，跳过 ' + counts.SKIP);
+  console.log('通过 ' + counts.PASS + '，失败 ' + counts.FAIL);
   if (counts.FAIL > 0) process.exitCode = 1;
 }
 

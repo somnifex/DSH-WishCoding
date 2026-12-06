@@ -50,8 +50,9 @@ export async function checkRelease({ source = bundleRoot, entryOnly = false, des
     const unpackedDir = path.join(temp, 'unpacked');
     await mkdir(packedDir);
     await mkdir(unpackedDir);
-    const [metadata] = JSON.parse(npm(['pack', '--ignore-scripts', '--json', '--pack-destination', '../packed'],
-      entryOnly ? packageDir : await copyForPacking(packageDir, temp)));
+    const packDir = entryOnly ? packageDir : path.join(temp, 'bundle');
+    if (!entryOnly) await cp(packageDir, packDir, { recursive: true });
+    const [metadata] = JSON.parse(npm(['pack', '--ignore-scripts', '--json', '--pack-destination', '../packed'], packDir));
     const archive = path.join(packedDir, metadata.filename);
     await extract({ file: archive, cwd: unpackedDir, strict: true, filter: (_, entry) => entry.type === 'File' || entry.type === 'Directory' });
     const unpacked = path.join(unpackedDir, 'package');
@@ -77,12 +78,6 @@ export async function checkRelease({ source = bundleRoot, entryOnly = false, des
   } finally {
     await rm(temp, { recursive: true, force: true });
   }
-}
-
-async function copyForPacking(source, temp) {
-  const work = path.join(temp, 'bundle');
-  await cp(source, work, { recursive: true });
-  return work;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

@@ -12,7 +12,7 @@ npm run check:package -- --entry-only
 
 源目录检查使用标准 YAML，核对 bundle 元数据、技能和 locale、正文、递归引用、候选注册及读取。发布检查生成一次实际 tarball，解包复验并比较应发布文件的字节差异。成功的完整包与入口包输出到 `dist/`。可在 `npm run check:package --` 后指定输出目录。入口包裁剪在临时副本执行。
 
-校验已有目录可运行 `node tools/verify-plugin.mjs <目录>`。校验入口目录时追加 `--entry-only`。控制台逐条显示通过、失败与跳过，失败时退出非零。
+校验已有目录可运行 `node tools/verify-plugin.mjs <目录>`。校验入口目录时追加 `--entry-only`。控制台逐条显示检查结果，存在失败时以非零状态退出。
 
 ## 真实宿主检查
 

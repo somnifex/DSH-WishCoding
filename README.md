@@ -11,6 +11,7 @@ WishCoding 帮编码 Agent 把一句愿望变成可检查的改动。先根据�
 ## 上手
 
 - **完整 bundle**。在 DeepSeek Harness 的 Plugins 中选择本地 bundle，指向 `plugin/` 的绝对路径。也可用本地 tarball。 [安装与核对](plugin/README.md)
+- **通用 Skill 入口**。将仓库根目录的 `SKILL.md` 和 `plugin/skills/` 按原布局放到宿主的 `wishcoding-workflow/` 技能目录，即可通过一个入口使用完整流程。 [技能入口](SKILL.md) · [安装目录示例](docs/compatibility.md#安装通用-skill-入口)
 - **只装入口**。维护者运行 `npm ci` 和 `npm run check:package -- --entry-only`，然后安装生成的入口 tarball。入口附带变更单，可以独立使用。 [构建与发版](docs/building.md)
 - **普通技能目录**。将需要的整个技能目录复制到宿主发现路径，保留 `references/`。DSH 和 Codex 的示例路径见兼容说明。 [兼容与续作](docs/compatibility.md)
 

@@ -123,7 +123,6 @@ function discover(ctx) {
   return found;
 }
 
-/** Cordis plugin name; matches the row id in `cordis.patch.yml`. */
 const name = PROVIDER_NAME;
 /** `ctx.skills` must exist before any registration can land. */
 const inject = ['skills'];
